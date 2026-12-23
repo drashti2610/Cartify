@@ -1,0 +1,204 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<header class="w">
+    <div class="w_100">
+        <div class="menu1">
+            <div class="menu1_flex">
+                <div class="name">
+                    <h3>CRYSTELLE</h3>
+                </div>
+                <div class="icons">
+                    <div class="i1">
+                        <a href="{% url 'login' %}"><i class="fa-regular fa-user"></i></a>
+                    </div>
+                    <div class="i2">
+                        <i class="fas fa-search"></i>
+                        <div class="input-group">
+                        <div class="form-outline" data-mdb-input-init>
+                        <input type="search" id="form1" class="form-control" />
+                        </div>
+                    </div>
+                    </div>
+                    <div class="i1">
+                        <a href="{% url 'cart' %}"><i class="fa-solid fa-bag-shopping"></i></a>
+                    </div>    
+                </div>
+            </div>
+        </div>
+        <div class="menu2">
+            <div class="menu_flex">
+                <div class="m1">
+                    <h3>HOME</h3>
+                    </div>
+                <div class="m1">
+                    <a href="{% url 'shop' %}"><h3>SHOP</h3></a>
+                </div>
+                <div class="m1">
+                    <h3>BLOG</h3>
+                </div>
+                <div class="m1">
+                    <a href="{% url 'new_arrivals' %}"><h3>NEW ARRIVALS</h3></a>
+                </div>
+                <div class="m1">
+                    <h3>ABOUT US</h3>
+                </div>
+                <div class="m1">
+                    <h3>CONTACT US</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>  
+
+<div class="product_container">
+  {% comment %} <h1>New in</h1> {% endcomment %}
+  <div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+      <a href="{% url 'product_detail' product.id %}">
+        <!-- Use product.image_url instead of hardcoded URL -->
+        <img src="{{ product.image_url }}" alt="{{ product.name }}"> </a>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p>${{ product.price }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available</p>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  *
+  {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .container
+  {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  .w_100
+  {
+    width: 100%;
+    float: left;
+  }
+  .w {
+    position: fixed;
+    right: 0;
+    left: 0;
+    z-index: 11;
+    background-color: rgb(77, 55, 55);
+    padding: 10px;
+    color: bisque
+  }
+  .menu
+  {
+    width: 100%;
+    float: left;
+    background-color: black;
+    color: white;
+  }
+  .menu1
+  {
+    text-align: center;
+    font-size: 25px;
+    margin: 20px;
+  }
+  .menu2
+  {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .menu_flex
+  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .menu1_flex
+  {
+    position: relative;
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    height: 60px; 
+  }
+  .name
+  {
+    position: absolute;
+    left: 43%;
+    text-align: center;
+  }
+  .icons
+  {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+    gap: 20px;
+  }
+  .icons a
+  {
+    color: bisque;
+  }
+  .i2
+  {
+    display: flex;
+    gap: 10px;
+  }
+  .h3
+  {
+    width: 16.66%;
+    float: left;
+  }
+  .w_20
+  {
+    width: 40%;
+    float: left;
+  }
+  .w_80
+  {
+    width: 60%;
+    float: left;
+  }
+  .m1 a
+  {
+    text-decoration:none;
+    color:bisque;
+  }
+
+  .product_container {
+    padding-top: 180px; 
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Fixed 3 columns */
+    gap: 20px;
+    padding: 20px;
+  }
+  .product-card {
+    border: 1px solid #ddd;
+    {% comment %} border-radius: 8px; {% endcomment %}
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .product-card:hover {
+    transform: scale(1.03);
+  }
+  .product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+  .product-info {
+    padding: 15px;
+  }
+
+</style>

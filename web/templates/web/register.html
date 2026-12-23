@@ -1,0 +1,30 @@
+<h2>Register</h2>
+    <p>Create a new account.</p>
+    <form method="post" novalidate>
+        {% csrf_token %} {# Security token #}
+
+        {% for field in e_commerce %}
+            <p>
+                {{ field.label_tag }}<br>
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: grey">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p style="color: red">{{ error }}</p>
+                {% endfor %}
+            </p>
+        {% endfor %}
+
+         {% if form.non_field_errors %}
+            <div style="color: red;">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit">Register</button>
+    </form>
+    <p style="margin-top: 15px;">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+

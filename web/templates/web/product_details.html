@@ -1,0 +1,274 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<header class="w">
+    <div class="w_100">
+        <div class="menu1">
+            <div class="menu1_flex">
+                <div class="name">
+                    <h3>CRYSTELLE</h3>
+                </div>
+                <div class="icons">
+                    <div class="i1">
+                        <a href="{% url 'login' %}"><i class="fa-regular fa-user"></i></a>
+                    </div>
+                    <div class="i2">
+                        <i class="fas fa-search"></i>
+                        <div class="input-group">
+                        <div class="form-outline" data-mdb-input-init>
+                        <input type="search" id="form1" class="form-control" />
+                        </div>
+                    </div>
+                    </div>
+                    <div class="i1">
+                        <a href="{% url 'cart' %}"><i class="fa-solid fa-bag-shopping"></i></a>
+                    </div>    
+                </div>
+            </div>
+        </div>
+        <div class="menu2">
+            <div class="menu_flex">
+                <div class="m1">
+                    <h3>HOME</h3>
+                    </div>
+                <div class="m1">
+                  <a href="{% url 'shop' %}"><h3>SHOP</h3></a>
+                </div>
+                <div class="m1">
+                    <h3>BLOG</h3>
+                </div>
+                <div class="m1">
+                  <a href="{% url 'new_arrivals' %}"><h3>NEW ARRIVALS</h3></a>
+                </div>
+                <div class="m1">
+                    <h3>ABOUT US</h3>
+                </div>
+                <div class="m1">
+                    <h3>CONTACT US</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</header> 
+
+<div class="product_container">
+  <div class="w_50">
+    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+  </div>
+  <div class="product_description">
+    <h1 class="product-title">{{ product.name }}</h1>
+    <p class="product-price">${{ product.price }}</p>
+    <p class="product-description">{{ product.description }}</p>
+    
+    <div class="shipping-info">
+      <h3>Shipping & Returns:</h3>
+      <p>• Free shipping on orders over $600</p>
+      <p>• Estimated delivery: 2-5 business days</p>
+      <p>• Easy 30-day returns</p>
+    </div>
+
+    <form action="{% url 'add_to_cart' product.id %}" method="post" class="add-to-cart-form">
+      {% csrf_token %}
+      <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+    </form>
+  
+  </div>
+</div>
+
+<style>
+ *
+  {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .container
+  {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  .w_100
+  {
+    width: 100%;
+    float: left;
+  }
+  .w {
+    position: fixed;
+    right: 0;
+    left: 0;
+    z-index: 11;
+    background-color: rgb(77, 55, 55);
+    padding: 10px;
+    color: bisque
+  }
+  .menu
+  {
+    width: 100%;
+    float: left;
+    background-color: black;
+    color: white;
+  }
+  .menu1
+  {
+    text-align: center;
+    font-size: 25px;
+    margin: 20px;
+  }
+  .menu2
+  {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .menu_flex
+  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .menu1_flex
+  {
+    position: relative;
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    height: 60px; 
+  }
+  .name
+  {
+    position: absolute;
+    left: 43%;
+    text-align: center;
+  }
+  .icons
+  {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+    gap: 20px;
+  }
+  .icons a
+  {
+    color: bisque;
+  }
+  .i2
+  {
+    display: flex;
+    gap: 10px;
+  }
+  .h3
+  {
+    width: 16.66%;
+    float: left;
+  }
+  .w_20
+  {
+    width: 40%;
+    float: left;
+  }
+  .w_80
+  {
+    width: 60%;
+    float: left;
+  }
+  .m1 a
+  {
+    text-decoration:none;
+    color:bisque;
+  }
+
+
+  .product_container {
+    display: flex;
+    max-width: 1200px;
+    gap: 40px;
+    top: 40%;
+    left: 15%;
+    position: absolute;
+  }
+
+  .w_50 {
+    width:50%;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .product_description {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-title {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .product-price {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #222;
+  }
+
+  .product-description {
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #555;
+  }
+
+  .add-to-cart-form {
+    margin-top: auto;
+  }
+
+  .add-to-cart-btn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+    width: 100%;
+  }
+
+  .add-to-cart-btn:hover {
+    background: #333;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .back-link:hover {
+    color: #000;
+  }
+
+  {% comment %} @media (max-width: 768px) {
+    .product_container {
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .product-image {
+      max-height: 300px;
+    }
+  } {% endcomment %}
+</style>
